@@ -1,0 +1,48 @@
+# ─── dotfiles ─────────────────────────────────────────────────
+# This block is appended by install.sh. Edit in the dotfiles repo,
+# not here. Re-run install.sh to refresh.
+
+# zsh plugins
+[ -f "$(brew --prefix 2>/dev/null)/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ] && \
+  source "$(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+[ -f "$(brew --prefix 2>/dev/null)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ] && \
+  source "$(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+
+# Starship prompt
+command -v starship >/dev/null && eval "$(starship init zsh)" 2>/dev/null
+
+# Zoxide (smart cd)
+command -v zoxide >/dev/null && eval "$(zoxide init zsh)" 2>/dev/null
+
+# fzf keybindings (Ctrl+R history, Ctrl+T files, Alt+C cd)
+command -v fzf >/dev/null && source <(fzf --zsh) 2>/dev/null
+
+# Atuin (better shell history — Ctrl+R)
+command -v atuin >/dev/null && eval "$(atuin init zsh --disable-up-arrow)" 2>/dev/null
+
+# ─── Aliases ──────────────────────────────────────────────────
+# Modern CLI replacements
+alias ls="eza --icons --group-directories-first"
+alias ll="eza --icons --group-directories-first -la --git"
+alias lt="eza --icons --tree --level=2"
+alias cat="bat --paging=never"
+alias cd="z"
+alias grep="rg"
+alias find="fd"
+alias du="dust"
+alias top="btop"
+
+# Claude Code usage (ccusage)
+alias cc="ccusage"
+alias ccd="ccusage daily"
+alias ccb="ccusage blocks --active"
+alias ccr="ccusage blocks --recent"
+alias ccw="watch -n 10 'ccusage blocks --active'"
+
+# System info — macchina
+alias fetch="macchina"
+alias sys="macchina"
+
+# Spotify TUI
+alias sp="spotify_player"
+alias spd="spotify_player -d"

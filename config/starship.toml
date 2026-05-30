@@ -1,0 +1,127 @@
+"$schema" = "https://starship.rs/config-schema.json"
+
+format = """
+$username\
+$directory\
+$git_branch\
+$git_status\
+$package\
+$nodejs\
+$python\
+$rust\
+$golang\
+$docker_context\
+$cmd_duration\
+$line_break\
+$character """
+
+add_newline = true
+palette = "nord"
+
+[palettes.nord]
+nord0  = "#2e3440"
+nord1  = "#3b4252"
+nord2  = "#434c5e"
+nord3  = "#4c566a"
+nord4  = "#d8dee9"
+nord5  = "#e5e9f0"
+nord6  = "#eceff4"
+nord7  = "#8fbcbb"
+nord8  = "#88c0d0"
+nord9  = "#81a1c1"
+nord10 = "#5e81ac"
+nord11 = "#bf616a"
+nord12 = "#d08770"
+nord13 = "#ebcb8b"
+nord14 = "#a3be8c"
+nord15 = "#b48ead"
+
+[username]
+show_always  = true
+style_user   = "bold nord6"
+style_root   = "bold nord11"
+format       = "[$user]($style) "
+
+[directory]
+style             = "bold nord8"
+format            = "[in](nord3) [ $path]($style) "
+truncation_length = 3
+truncation_symbol = "…/"
+read_only         = " "
+read_only_style   = "nord11"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = ""
+"Pictures"  = ""
+"Desktop"   = "󰇄"
+"Developer" = "󰲋"
+
+[git_branch]
+symbol = ""
+style  = "bold nord15"
+format = "[on](nord3) [$symbol $branch]($style) "
+
+[git_status]
+style      = "bold nord7"
+format     = "[\\[$all_status$ahead_behind\\]]($style) "
+modified   = "»"
+staged     = "+"
+untracked  = "?"
+deleted    = "✘"
+renamed    = "»"
+stashed    = "$"
+ahead      = "⇡${count}"
+behind     = "⇣${count}"
+diverged   = "⇕⇡${ahead_count}⇣${behind_count}"
+conflicted = "≠"
+
+[package]
+symbol            = "󰏗 "
+style             = "bold nord12"
+format            = "[is](nord3) [$symbol$version]($style) "
+display_private   = true
+
+[nodejs]
+symbol = " "
+style  = "bold nord14"
+format = "[via](nord3) [$symbol($version)]($style) "
+
+[python]
+symbol = " "
+style  = "bold nord13"
+format = "[via](nord3) [$symbol($version )]($style)"
+
+[rust]
+symbol = " "
+style  = "bold nord12"
+format = "[via](nord3) [$symbol($version)]($style) "
+
+[golang]
+symbol = " "
+style  = "bold nord8"
+format = "[via](nord3) [$symbol($version)]($style) "
+
+[docker_context]
+symbol = " "
+style  = "bold nord9"
+format = "[via](nord3) [$symbol$context]($style) "
+
+[cmd_duration]
+min_time = 2000
+style    = "nord3"
+format   = "[took $duration]($style) "
+
+[character]
+success_symbol = "[›](bold nord14)"
+error_symbol   = "[›](bold nord11)"
+vicmd_symbol   = "[‹](bold nord13)"
+
+[hostname]
+disabled = true
+
+[time]
+disabled = true
+
+[os]
+disabled = true

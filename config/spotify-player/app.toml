@@ -1,0 +1,29 @@
+# spotify_player config
+# Docs: https://github.com/aome510/spotify-player/blob/master/docs/config.md
+
+theme = "nord"
+
+# Streaming via built-in librespot — Premium required
+enable_streaming = "Always"
+device = { name = "spotify-player", device_type = "speaker", volume = 70, bitrate = 320, audio_cache = false, normalization = false }
+
+# UI
+playback_window_position = "Bottom"
+cover_img_length = 9
+cover_img_width = 5
+cover_img_scale = 1.0
+border_type = "Rounded"
+progress_bar_type = "Rectangle"
+
+# Behaviour
+enable_media_control = true
+enable_notify_on_track_change = true
+notify_format = { summary = "{track}", body = "{artists} - {album}" }
+default_device = "spotify-player"
+play_icon = "▶"
+pause_icon = "⏸"
+liked_icon = "♥"
+
+[[device_streams]]
+device_name = "spotify-player"
+on_track_change = "Play"

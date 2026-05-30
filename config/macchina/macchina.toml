@@ -1,0 +1,16 @@
+theme = "Nord"
+
+show = [
+  "Host",
+  "Machine",
+  "OperatingSystem",
+  "Kernel",
+  "Terminal",
+  "Shell",
+  "Packages",
+  "Uptime",
+  "Processor",
+  "ProcessorLoad",
+  "Memory",
+  "Battery",
+]

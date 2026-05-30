@@ -1,0 +1,33 @@
+# Font
+font-family = GeistMono Nerd Font Mono
+font-style = Regular
+font-size = 14
+font-thicken = true
+
+# Theme
+theme = Nord
+
+# Window
+window-padding-x = 12
+window-padding-y = 8
+window-decoration = true
+macos-titlebar-style = hidden
+
+# Cursor
+cursor-style = block
+cursor-style-blink = false
+
+# Shell integration
+shell-integration = zsh
+shell-integration-features = cursor,sudo,title
+
+# Quick terminal (drop-down overlay — Cmd+` from anywhere)
+keybind = global:cmd+grave_accent=toggle_quick_terminal
+quick-terminal-position = top
+quick-terminal-animation-duration = 0.15
+quick-terminal-screen = main
+
+# Misc
+copy-on-select = clipboard
+confirm-close-surface = false
+mouse-hide-while-typing = true

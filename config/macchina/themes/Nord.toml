@@ -1,0 +1,46 @@
+spacing = 1
+padding = 2
+hide_ascii = false
+prefer_small_ascii = false
+separator = "›"
+key_color = "Blue"
+separator_color = "White"
+
+[bar]
+glyph = "●"
+symbol_open = "["
+symbol_close = "]"
+visible = false
+
+[box]
+inner_margin = { x = 1, y = 0 }
+border = "rounded"
+visible = false
+
+[randomize]
+key_color = false
+separator_color = false
+pool = "base"
+
+[keys]
+host = "Host"
+kernel = "Kernel"
+battery = "Battery"
+os = "OS"
+de = "DE"
+wm = "WM"
+distro = "Distro"
+terminal = "Terminal"
+shell = "Shell"
+packages = "Packages"
+uptime = "Uptime"
+memory = "Memory"
+machine = "Machine"
+local_ip = "Local IP"
+backlight = "Brightness"
+resolution = "Resolution"
+cpu_load = "CPU Load"
+cpu = "CPU"
+gpu = "GPU"
+disk_space = "Disk"
+processes = "Processes"
