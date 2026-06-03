@@ -24,12 +24,26 @@ brew "btop"              # top
 # System info
 brew "macchina"          # cleaner neofetch (also available via cargo)
 
+# Power TUIs
+brew "lazygit"           # git TUI
+brew "yazi"              # file manager TUI with image previews
+brew "mise"              # universal runtime manager (Node/Python/Go/Rust/…)
+
+# yazi previews
+brew "ffmpeg"            # video thumbs
+brew "sevenzip"          # archive previews
+brew "poppler"           # PDF previews
+brew "resvg"             # SVG previews
+brew "imagemagick"       # image fallbacks
+brew "jq"                # JSON previews
+
 # Spotify TUI build deps
 brew "libsixel"          # required for spotify_player image rendering
 
 # Terminal + multiplexer (apps)
 cask "ghostty"
 cask "cmux"              # from manaflow-ai/cmux tap
+cask "raycast"           # Spotlight replacement — quicklinks, snippets, clipboard, AI
 
 # Coding fonts (free)
 cask "font-geist-mono"

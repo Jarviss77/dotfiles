@@ -3,9 +3,9 @@
 One-command terminal rig for macOS: minimal, dark, Nord-themed.
 
 ```
-Ghostty  +  cmux  +  Starship  +  Geist Mono Nerd Font
-zsh-autosuggestions · zsh-syntax-highlighting · fzf · zoxide · atuin
-eza · bat · ripgrep · fd · git-delta · dust · btop
+Ghostty  +  cmux  +  Starship  +  Geist Mono Nerd Font  +  Raycast
+zsh-autosuggestions · zsh-syntax-highlighting · fzf · zoxide · atuin · mise
+eza · bat · ripgrep · fd · git-delta · dust · btop · lazygit · yazi
 macchina · spotify_player · ccusage
 ```
 
@@ -56,6 +56,8 @@ The script is idempotent — re-run anytime to pick up new config. Existing file
 | `sys` / `fetch` | macchina |
 | `sp` / `spd` | spotify_player (TUI / daemon) |
 | `cc` `ccd` `ccb` `ccr` `ccw` | ccusage variants (today/daily/active-block/recent/watch) |
+| `lg` | lazygit (git TUI) |
+| `y` | yazi (file manager — `cd`s shell to wherever you exited) |
 
 ## Layout
 
