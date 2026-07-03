@@ -23,6 +23,11 @@ command -v atuin >/dev/null && eval "$(atuin init zsh --disable-up-arrow)" 2>/de
 # mise (universal runtime manager — Node, Python, Go, Rust, …)
 command -v mise >/dev/null && eval "$(mise activate zsh)" 2>/dev/null
 
+# ─── Editor ───────────────────────────────────────────────────
+command -v nvim >/dev/null && export EDITOR="nvim" && export VISUAL="nvim"
+alias v="nvim"
+alias vim="nvim"
+
 # ─── Aliases ──────────────────────────────────────────────────
 # Modern CLI replacements
 alias ls="eza --icons --group-directories-first"

@@ -1,49 +1,80 @@
 # dotfiles
 
-One-command terminal rig for macOS: minimal, dark, Nord-themed.
+One-command macOS setup: terminal rig, editor, notes, dev tools — everything to get a fresh Mac ready.
 
 ```
-Ghostty  +  cmux  +  Starship  +  Geist Mono Nerd Font  +  Raycast
+Ghostty (Synthwave) + cmux + Starship + Geist Mono Nerd Font + Raycast
 zsh-autosuggestions · zsh-syntax-highlighting · fzf · zoxide · atuin · mise
 eza · bat · ripgrep · fd · git-delta · dust · btop · lazygit · yazi
-macchina · spotify_player · ccusage
+Neovim (neovim-config) · Obsidian (obsidian-vault) · macchina · spotify_player · ccusage
 ```
 
-## Install
+## Install (fresh Mac → done in one command)
 
 ```bash
-git clone https://github.com/<you>/dotfiles ~/Developer/dotfiles
+git clone https://github.com/Jarviss77/dotfiles ~/Developer/dotfiles
 bash ~/Developer/dotfiles/install.sh
 ```
 
 Or one-liner:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/<you>/dotfiles/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Jarviss77/dotfiles/main/install.sh | bash
 ```
 
-The script is idempotent — re-run anytime to pick up new config. Existing files in `~/.config/` are backed up to `~/.dotfiles-backup-<timestamp>/` before being symlinked.
+The script is **idempotent** — re-run anytime to pick up new config. Existing files in `~/.config/` are backed up to `~/.dotfiles-backup-<timestamp>/` before being symlinked.
+
+## Make it yours
+
+All personalization lives in one file: **`dotfiles.conf`** (git identity + which repos to clone). It ships with the owner's values, so the owner runs the install with **zero edits**. To use these dotfiles yourself:
+
+1. Fork/clone this repo.
+2. Set your details — either edit `dotfiles.conf`, or (cleaner, survives `git pull`) create **`dotfiles.conf.local`** with only what you want to override:
+   ```bash
+   cat > dotfiles.conf.local <<'EOF'
+   GITHUB_USER="your-username"
+   GIT_NAME="Your Name"
+   GIT_EMAIL="you@example.com"
+   EOF
+   ```
+   Repo URLs default to `https://github.com/$GITHUB_USER/{neovim-config,obsidian-vault}.git` — override `NVIM_REPO` / `VAULT_REPO` in that file only if your repo names differ.
+3. Run `bash install.sh`. Everything gets wired up with *your* credentials.
+
+> `dotfiles.conf.local` is gitignored, so your overrides never get committed. Private repos still need your own git auth (SSH key or token).
 
 ## What it does
 
 | Step | Action |
 |------|--------|
 | 1 | Installs Homebrew if missing |
-| 2 | Applies `Brewfile` — all CLI tools, fonts, Ghostty.app, cmux.app |
+| 2 | Applies `Brewfile` — CLI tools, fonts, apps (Ghostty, cmux, Raycast, Obsidian, …) |
 | 3 | Installs Rust + `cargo install spotify_player` |
-| 4 | `npm i -g ccusage` (Node required separately) |
+| 4 | `npm i -g ccusage` (Node via mise) |
 | 5 | Installs `oh-my-zsh` if missing |
-| 6 | Symlinks `config/*` into `~/.config/` |
-| 7 | Appends a managed block to `~/.zshrc` (plugin sourcing + aliases) |
+| 6 | Symlinks `config/*` into `~/.config/` (ghostty, cmux, starship, macchina, spotify-player) |
+| 7 | Appends a managed block to `~/.zshrc` (plugin init + aliases) |
 | 8 | Imports zsh history into atuin |
-| 9 | Configures git delta globally |
+| 9 | Configures git-delta globally |
+| 10 | Sets git identity (if unset) |
+| 11 | Clones **[neovim-config](https://github.com/Jarviss77/neovim-config)** → `~/.config/nvim` |
+| 12 | Clones **[obsidian-vault](https://github.com/Jarviss77/obsidian-vault)** → `~/Documents/obsidian-vault` |
 
-## After install
+## After install (manual — can't be automated)
 
-1. **Quit & relaunch Ghostty.app and cmux** to load the new config and font.
-2. **Grant Accessibility permission** to Ghostty (System Settings → Privacy & Security → Accessibility) — required for the `Cmd+\`` quick-terminal global hotkey.
-3. **Optional:** `atuin register` to enable cloud-synced shell history.
-4. **Optional:** `sp` to launch Spotify TUI — first run opens OAuth (Premium required for streaming).
+1. **Relaunch Ghostty.app & cmux** to load the new config/font.
+2. **Grant Accessibility** to Ghostty (System Settings → Privacy & Security → Accessibility) — needed for the `Cmd+\`` quick-terminal hotkey.
+3. **Install language runtimes** via mise:
+   ```bash
+   mise use -g node@lts python@latest go@latest rust@latest
+   ```
+4. **Open the Obsidian vault**: Obsidian.app → Open folder as vault → `~/Documents/obsidian-vault`.
+5. **Launch `nvim` once** so lazy.nvim installs plugins.
+6. **Restore secrets** (not in this repo): SSH/GPG keys, `gcloud auth login`, app logins, Spotify OAuth (`sp`), atuin cloud (`atuin register`).
+
+## Brewfile
+
+- **`Brewfile`** — curated daily-drivers (installed by `install.sh`).
+- **`Brewfile.full`** — full snapshot of everything that was ever installed. Reference only; cherry-pick a niche tool with `brew bundle --file=Brewfile.full` or copy individual lines.
 
 ## Aliases
 
@@ -55,7 +86,7 @@ The script is idempotent — re-run anytime to pick up new config. Existing file
 | `grep` `find` `du` `top` | rg, fd, dust, btop |
 | `sys` / `fetch` | macchina |
 | `sp` / `spd` | spotify_player (TUI / daemon) |
-| `cc` `ccd` `ccb` `ccr` `ccw` | ccusage variants (today/daily/active-block/recent/watch) |
+| `cc` `ccd` `ccb` `ccr` `ccw` | ccusage variants |
 | `lg` | lazygit (git TUI) |
 | `y` | yazi (file manager — `cd`s shell to wherever you exited) |
 
@@ -64,15 +95,19 @@ The script is idempotent — re-run anytime to pick up new config. Existing file
 ```
 dotfiles/
 ├── install.sh              # entry point
-├── Brewfile                # everything brew installs
+├── Brewfile                # curated daily-drivers
+├── Brewfile.full           # full snapshot (reference)
 ├── config/
-│   ├── ghostty/config
-│   ├── starship.toml
+│   ├── ghostty/config      # Synthwave theme, quick-terminal, GeistMono
+│   ├── cmux/cmux.json      # cmux settings (JSONC template)
+│   ├── starship.toml       # Nord prompt
 │   ├── macchina/macchina.toml + themes/Nord.toml
 │   └── spotify-player/app.toml + theme.toml
 └── shell/
     └── zshrc.append        # plugin init + aliases (appended to ~/.zshrc)
 ```
+
+Neovim and the Obsidian vault live in their **own repos** (cloned by `install.sh`), so you push changes to them independently.
 
 ## Editing
 
@@ -81,7 +116,6 @@ Edit files inside `config/` — they're symlinked into `~/.config/`, so changes 
 To re-apply the `~/.zshrc` block after editing `shell/zshrc.append`:
 
 ```bash
-# remove the existing block, then re-run install.sh
 sed -i '' '/# ─── dotfiles ─/,$d' ~/.zshrc
 bash ~/Developer/dotfiles/install.sh
 ```

@@ -4,8 +4,8 @@ font-style = Regular
 font-size = 14
 font-thicken = true
 
-# Theme
-theme = Nord
+# Theme — pitch-black background with neon retro accents
+theme = Synthwave
 
 # Window
 window-padding-x = 12

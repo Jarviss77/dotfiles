@@ -18,6 +18,22 @@ DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKUP_DIR="$HOME/.dotfiles-backup-$(date +%Y%m%d-%H%M%S)"
 MARKER="# ─── dotfiles ─────────────────────────────────────────────────"
 
+# ─── Personalization ──────────────────────────────────────────
+# Built-in defaults (repo owner). Overridden by dotfiles.conf, then
+# dotfiles.conf.local — so the owner runs with zero edits, others just
+# edit dotfiles.conf (or drop a gitignored dotfiles.conf.local).
+GITHUB_USER="Jarviss77"
+GIT_NAME="Jarviss77"
+GIT_EMAIL="gupta.shubham2404@gmail.com"
+NVIM_REPO=""
+VAULT_REPO=""
+VAULT_DIR="$HOME/Documents/obsidian-vault"
+[[ -f "$DOTFILES_DIR/dotfiles.conf" ]]       && source "$DOTFILES_DIR/dotfiles.conf"
+[[ -f "$DOTFILES_DIR/dotfiles.conf.local" ]] && source "$DOTFILES_DIR/dotfiles.conf.local"
+# Derive repo URLs from GITHUB_USER if not set explicitly.
+NVIM_REPO="${NVIM_REPO:-https://github.com/${GITHUB_USER}/neovim-config.git}"
+VAULT_REPO="${VAULT_REPO:-https://github.com/${GITHUB_USER}/obsidian-vault.git}"
+
 # ─── Pretty output ────────────────────────────────────────────
 bold()  { printf "\033[1m%s\033[0m\n" "$*"; }
 info()  { printf "  \033[36m→\033[0m %s\n" "$*"; }
@@ -102,6 +118,7 @@ link() {
   ok "linked $1"
 }
 link "ghostty/config"
+link "cmux/cmux.json"
 link "starship.toml"
 link "macchina/macchina.toml"
 link "macchina/themes/Nord.toml"
@@ -142,6 +159,38 @@ git config --global delta.hyperlinks true
 git config --global merge.conflictstyle diff3
 ok "git delta configured (Nord syntax theme)"
 
+# ─── 10. Git identity ─────────────────────────────────────────
+step "Git identity"
+[[ -z "$(git config --global user.name  || true)" ]] && git config --global user.name  "$GIT_NAME"
+[[ -z "$(git config --global user.email || true)" ]] && git config --global user.email "$GIT_EMAIL"
+ok "git identity: $(git config --global user.name) <$(git config --global user.email)>"
+
+# ─── 11. Neovim config ────────────────────────────────────────
+step "Neovim config"
+NVIM_DIR="$HOME/.config/nvim"
+if [[ -d "$NVIM_DIR/.git" ]]; then
+  ok "nvim config already present ($(git -C "$NVIM_DIR" remote get-url origin 2>/dev/null))"
+elif [[ -e "$NVIM_DIR" ]]; then
+  warn "$NVIM_DIR exists but isn't a git repo — skipping clone (move it aside to re-clone)"
+else
+  info "cloning $NVIM_REPO…"
+  git clone "$NVIM_REPO" "$NVIM_DIR"
+  ok "nvim config cloned (plugins install on first launch via lazy.nvim)"
+fi
+
+# ─── 12. Obsidian vault ───────────────────────────────────────
+step "Obsidian vault"
+if [[ -d "$VAULT_DIR/.git" ]]; then
+  ok "obsidian vault already present"
+elif [[ -e "$VAULT_DIR" ]]; then
+  warn "$VAULT_DIR exists but isn't a git repo — skipping clone"
+else
+  info "cloning $VAULT_REPO…"
+  mkdir -p "$(dirname "$VAULT_DIR")"
+  git clone "$VAULT_REPO" "$VAULT_DIR"
+  ok "obsidian vault cloned → $VAULT_DIR (open it in Obsidian.app)"
+fi
+
 # ─── Done ─────────────────────────────────────────────────────
 echo ""
 bold "✓ Install complete"
@@ -151,7 +200,12 @@ echo ""
 bold "Next steps:"
 echo "  1. Quit & relaunch Ghostty.app and cmux to load new config/font"
 echo "  2. (For Cmd+\` quick terminal) System Settings → Privacy & Security → Accessibility → toggle on Ghostty"
-echo "  3. (Optional) atuin register   — to enable cloud history sync"
-echo "  4. (Optional) sp                — first launch opens Spotify OAuth"
-echo "  5. Open a fresh shell — try: sys, ll, ccb"
+echo "  3. Install language runtimes via mise, e.g.:  mise use -g node@lts python@latest go@latest rust@latest"
+echo "  4. Open Obsidian.app → open vault at ~/Documents/obsidian-vault"
+echo "  5. Launch nvim once to let lazy.nvim install plugins"
+echo "  6. (Optional) atuin register   — enable cloud history sync"
+echo "  7. (Optional) sp                — first launch opens Spotify OAuth"
+echo "  8. Restore secrets manually: SSH/GPG keys, app logins (gcloud auth login, etc.)"
+echo ""
+echo "  Open a fresh shell — try: sys, ll, lg, y, ccb"
 echo ""
