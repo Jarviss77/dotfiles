@@ -28,6 +28,7 @@ GIT_EMAIL="gupta.shubham2404@gmail.com"
 NVIM_REPO=""
 VAULT_REPO=""
 VAULT_DIR="$HOME/Documents/obsidian-vault"
+WALLPAPER_FILE="$DOTFILES_DIR/wallpaper/wallpaper.jpg"
 [[ -f "$DOTFILES_DIR/dotfiles.conf" ]]       && source "$DOTFILES_DIR/dotfiles.conf"
 [[ -f "$DOTFILES_DIR/dotfiles.conf.local" ]] && source "$DOTFILES_DIR/dotfiles.conf.local"
 # Derive repo URLs from GITHUB_USER if not set explicitly.
@@ -189,6 +190,19 @@ else
   mkdir -p "$(dirname "$VAULT_DIR")"
   git clone "$VAULT_REPO" "$VAULT_DIR"
   ok "obsidian vault cloned → $VAULT_DIR (open it in Obsidian.app)"
+fi
+
+# ─── 13. Wallpaper ────────────────────────────────────────────
+step "Wallpaper"
+if [[ -f "$WALLPAPER_FILE" ]]; then
+  if osascript -e "tell application \"System Events\" to set picture of every desktop to \"$WALLPAPER_FILE\"" >/dev/null 2>&1; then
+    ok "wallpaper set → $WALLPAPER_FILE"
+  else
+    warn "couldn't set wallpaper automatically (macOS may block it) — set manually:"
+    warn "  System Settings → Wallpaper → Add Photo → $WALLPAPER_FILE"
+  fi
+else
+  warn "wallpaper not found: $WALLPAPER_FILE"
 fi
 
 # ─── Done ─────────────────────────────────────────────────────

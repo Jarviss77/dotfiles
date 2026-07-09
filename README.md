@@ -58,6 +58,7 @@ All personalization lives in one file: **`dotfiles.conf`** (git identity + which
 | 10 | Sets git identity (if unset) |
 | 11 | Clones **[neovim-config](https://github.com/Jarviss77/neovim-config)** → `~/.config/nvim` |
 | 12 | Clones **[obsidian-vault](https://github.com/Jarviss77/obsidian-vault)** → `~/Documents/obsidian-vault` |
+| 13 | Sets the desktop wallpaper from `wallpaper/wallpaper.jpg` |
 
 ## After install (manual — can't be automated)
 
@@ -103,8 +104,10 @@ dotfiles/
 │   ├── starship.toml       # Nord prompt
 │   ├── macchina/macchina.toml + themes/Nord.toml
 │   └── spotify-player/app.toml + theme.toml
-└── shell/
-    └── zshrc.append        # plugin init + aliases (appended to ~/.zshrc)
+├── shell/
+│   └── zshrc.append        # plugin init + aliases (appended to ~/.zshrc)
+└── wallpaper/
+    └── wallpaper.jpg       # desktop wallpaper set during install
 ```
 
 Neovim and the Obsidian vault live in their **own repos** (cloned by `install.sh`), so you push changes to them independently.
