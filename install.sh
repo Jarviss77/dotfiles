@@ -60,6 +60,14 @@ step "Installing Brewfile (CLI tools, apps, fonts)"
 brew bundle --file="$DOTFILES_DIR/Brewfile"
 ok "Brewfile applied"
 
+# ─── 2b. Homebrew services (autostart DBs on boot) ────────────
+step "Homebrew services"
+for svc in postgresql@16 redis; do
+  if brew list "$svc" >/dev/null 2>&1; then
+    brew services start "$svc" >/dev/null 2>&1 && ok "started $svc" || warn "couldn't start $svc"
+  fi
+done
+
 # ─── 3. Rust + cargo crates ───────────────────────────────────
 step "Rust + cargo crates"
 if ! command -v cargo >/dev/null; then
@@ -77,11 +85,23 @@ if ! command -v spotify_player >/dev/null; then
 fi
 ok "cargo crates ready (spotify_player)"
 
+# ─── 3b. Language runtimes (mise) ─────────────────────────────
+step "Language runtimes (mise)"
+if command -v mise >/dev/null; then
+  eval "$(mise activate bash)" 2>/dev/null || true
+  mise use -g node@lts python@latest go@latest rust@stable
+  info "installing runtimes (can take a few minutes)…"
+  mise install
+  ok "runtimes ready: node, python, go, rust"
+else
+  warn "mise not found — skipping runtime install"
+fi
+
 # ─── 4. Node + ccusage ────────────────────────────────────────
 step "Node + ccusage"
+command -v mise >/dev/null && eval "$(mise activate bash)" 2>/dev/null || true
 if ! command -v node >/dev/null; then
-  warn "node not found — install nvm/node manually, then re-run."
-  warn "  curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash"
+  warn "node not found — check mise: run \`mise install node@lts\`, then re-run."
 else
   if ! command -v ccusage >/dev/null; then
     info "installing ccusage…"
@@ -166,6 +186,22 @@ step "Git identity"
 [[ -z "$(git config --global user.email || true)" ]] && git config --global user.email "$GIT_EMAIL"
 ok "git identity: $(git config --global user.name) <$(git config --global user.email)>"
 
+# ─── 10b. Git settings + global gitignore ─────────────────────
+step "Git settings"
+git config --global init.defaultBranch main
+git config --global push.autoSetupRemote true
+git config --global pull.rebase false
+git config --global fetch.prune true
+git config --global core.editor "nvim"
+git config --global credential.helper osxkeychain
+git config --global core.excludesfile "$DOTFILES_DIR/git/gitignore_global"
+git config --global alias.s  "status -sb"
+git config --global alias.lg "log --oneline --graph --decorate -20"
+git config --global alias.co "checkout"
+git config --global alias.cm "commit -m"
+git config --global alias.aa "add -A"
+ok "git settings + global gitignore configured"
+
 # ─── 11. Neovim config ────────────────────────────────────────
 step "Neovim config"
 NVIM_DIR="$HOME/.config/nvim"
@@ -205,6 +241,14 @@ else
   warn "wallpaper not found: $WALLPAPER_FILE"
 fi
 
+# ─── 14. macOS system defaults ────────────────────────────────
+step "macOS defaults"
+if [[ -f "$DOTFILES_DIR/macos.sh" ]]; then
+  bash "$DOTFILES_DIR/macos.sh" && ok "macOS defaults applied"
+else
+  warn "macos.sh not found — skipping"
+fi
+
 # ─── Done ─────────────────────────────────────────────────────
 echo ""
 bold "✓ Install complete"
@@ -214,12 +258,14 @@ echo ""
 bold "Next steps:"
 echo "  1. Quit & relaunch Ghostty.app and cmux to load new config/font"
 echo "  2. (For Cmd+\` quick terminal) System Settings → Privacy & Security → Accessibility → toggle on Ghostty"
-echo "  3. Install language runtimes via mise, e.g.:  mise use -g node@lts python@latest go@latest rust@latest"
-echo "  4. Open Obsidian.app → open vault at ~/Documents/obsidian-vault"
-echo "  5. Launch nvim once to let lazy.nvim install plugins"
-echo "  6. (Optional) atuin register   — enable cloud history sync"
-echo "  7. (Optional) sp                — first launch opens Spotify OAuth"
-echo "  8. Restore secrets manually: SSH/GPG keys, app logins (gcloud auth login, etc.)"
+echo "  3. Open Obsidian.app → open vault at ~/Documents/obsidian-vault"
+echo "  4. Launch nvim once to let lazy.nvim install plugins"
+echo "  5. Start Docker Desktop once so the daemon runs (for docker/keploy)"
+echo "  6. Log out / restart so all macOS defaults take effect"
+echo "  7. (Optional) atuin register   — enable cloud history sync"
+echo "  8. (Optional) sp                — first launch opens Spotify OAuth"
+echo "  9. Restore secrets manually: SSH/GPG keys, app logins (gcloud auth login, etc.)"
 echo ""
+echo "  Verify everything landed:  bash $DOTFILES_DIR/doctor.sh"
 echo "  Open a fresh shell — try: sys, ll, lg, y, ccb"
 echo ""

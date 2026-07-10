@@ -1,0 +1,35 @@
+# Global gitignore — applied to every repo via core.excludesfile.
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+
+# Editors
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.sublime-*
+
+# Env / secrets
+.env
+.env.local
+.env.*.local
+
+# Language / build cruft
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+build/
+target/
+.mise.local.toml
+
+# Logs
+*.log

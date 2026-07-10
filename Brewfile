@@ -37,7 +37,6 @@ brew "lua-language-server"  # nvim Lua LSP
 brew "stylua"            # nvim Lua formatter
 brew "git"
 brew "git-lfs"
-brew "docker"            # docker CLI (used by the `keploy` alias etc.)
 
 # ─── Databases ────────────────────────────────────────────────
 brew "postgresql@16"
@@ -60,6 +59,7 @@ brew "libsixel"          # required for spotify_player image rendering
 cask "ghostty"           # terminal
 cask "cmux"              # from manaflow-ai/cmux tap
 cask "raycast"           # Spotlight replacement
+cask "docker-desktop"    # container daemon + CLI (needed for `docker run`, keploy)
 cask "obsidian"          # notes (vault cloned in install.sh)
 cask "google-cloud-sdk"  # gcloud CLI
 cask "mongodb-compass"   # MongoDB GUI
@@ -75,6 +75,8 @@ cask "font-jetbrains-mono-nerd-font"
 # ─── Optional (uncomment if you want them on a fresh machine) ──
 # cask "anaconda"        # full Anaconda Python distro (heavy; conflicts w/ mise python)
 # cask "temurin"         # Java (Temurin JDK)
+# brew "colima"          # lightweight, free Docker daemon (alt to Docker Desktop)
+# cask "orbstack"        # fast Docker Desktop alternative
 # brew "helm"            # k8s
 # brew "minikube"        # local k8s
 # brew "kafka"           # + `kcat`

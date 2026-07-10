@@ -47,8 +47,10 @@ All personalization lives in one file: **`dotfiles.conf`** (git identity + which
 | Step | Action |
 |------|--------|
 | 1 | Installs Homebrew if missing |
-| 2 | Applies `Brewfile` — CLI tools, fonts, apps (Ghostty, cmux, Raycast, Obsidian, …) |
+| 2 | Applies `Brewfile` — CLI tools, fonts, apps (Ghostty, cmux, Raycast, Obsidian, Docker Desktop, …) |
+| 2b | Starts brew services (postgresql@16, redis) on boot |
 | 3 | Installs Rust + `cargo install spotify_player` |
+| 3b | Installs language runtimes via **mise** (node, python, go, rust) |
 | 4 | `npm i -g ccusage` (Node via mise) |
 | 5 | Installs `oh-my-zsh` if missing |
 | 6 | Symlinks `config/*` into `~/.config/` (ghostty, cmux, starship, macchina, spotify-player) |
@@ -56,21 +58,26 @@ All personalization lives in one file: **`dotfiles.conf`** (git identity + which
 | 8 | Imports zsh history into atuin |
 | 9 | Configures git-delta globally |
 | 10 | Sets git identity (if unset) |
+| 10b | Global git settings, aliases + global gitignore |
 | 11 | Clones **[neovim-config](https://github.com/Jarviss77/neovim-config)** → `~/.config/nvim` |
 | 12 | Clones **[obsidian-vault](https://github.com/Jarviss77/obsidian-vault)** → `~/Documents/obsidian-vault` |
 | 13 | Sets the desktop wallpaper from `wallpaper/wallpaper.jpg` |
+| 14 | Applies macOS system defaults (`macos.sh`) + `~/.hushlogin` |
+
+Run **`bash doctor.sh`** anytime to verify everything landed (brew, mise runtimes, tools, configs, fonts, nvim plugins, docker).
 
 ## After install (manual — can't be automated)
 
 1. **Relaunch Ghostty.app & cmux** to load the new config/font.
 2. **Grant Accessibility** to Ghostty (System Settings → Privacy & Security → Accessibility) — needed for the `Cmd+\`` quick-terminal hotkey.
-3. **Install language runtimes** via mise:
-   ```bash
-   mise use -g node@lts python@latest go@latest rust@latest
-   ```
-4. **Open the Obsidian vault**: Obsidian.app → Open folder as vault → `~/Documents/obsidian-vault`.
-5. **Launch `nvim` once** so lazy.nvim installs plugins.
-6. **Restore secrets** (not in this repo): SSH/GPG keys, `gcloud auth login`, app logins, Spotify OAuth (`sp`), atuin cloud (`atuin register`).
+3. **Open the Obsidian vault**: Obsidian.app → Open folder as vault → `~/Documents/obsidian-vault`.
+4. **Launch `nvim` once** so lazy.nvim installs plugins.
+5. **Start Docker Desktop once** so the daemon is running (needed for `docker`/`keploy`).
+6. **Log out / restart** so all macOS defaults take full effect.
+7. **Restore secrets** (not in this repo): SSH/GPG keys, `gcloud auth login`, app logins, Spotify OAuth (`sp`), atuin cloud (`atuin register`).
+8. **Verify:** `bash doctor.sh`
+
+> Language runtimes (node/python/go/rust) are now installed automatically via mise — no manual step.
 
 ## Brewfile
 
@@ -96,8 +103,12 @@ All personalization lives in one file: **`dotfiles.conf`** (git identity + which
 ```
 dotfiles/
 ├── install.sh              # entry point
+├── dotfiles.conf           # personalization (identity, repos, wallpaper)
+├── macos.sh                # macOS system defaults (+ ~/.hushlogin)
+├── doctor.sh               # post-install health check
 ├── Brewfile                # curated daily-drivers
 ├── Brewfile.full           # full snapshot (reference)
+├── git/gitignore_global    # global git excludes
 ├── config/
 │   ├── ghostty/config      # Synthwave theme, quick-terminal, GeistMono
 │   ├── cmux/cmux.json      # cmux settings (JSONC template)
