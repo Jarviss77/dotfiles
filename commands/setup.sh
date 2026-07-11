@@ -1,22 +1,19 @@
 #!/usr/bin/env bash
-# install.sh — bootstrap a minimal dark coding terminal rig on macOS
-#   • Ghostty + cmux + Starship + Geist Mono Nerd Font
-#   • zsh plugins, atuin, fzf, zoxide, eza, bat, rg, fd, delta, dust, btop
-#   • macchina, spotify_player, ccusage
+# jv setup — bootstrap a full macOS dev environment.
+#   Terminal rig (Ghostty + cmux + Starship), CLI tools, mise runtimes,
+#   Neovim + Obsidian, macOS defaults, wallpaper. Idempotent — safe to re-run.
+#   Existing ~/.config files are backed up to ~/.dotfiles-backup-<ts>/.
 #
-# Idempotent: safe to re-run. Existing files are backed up to ~/.dotfiles-backup-<ts>/.
-#
-# Usage:
-#   curl -fsSL https://raw.githubusercontent.com/<user>/dotfiles/main/install.sh | bash
-#   # or
-#   git clone https://github.com/<user>/dotfiles ~/Developer/dotfiles && bash ~/Developer/dotfiles/install.sh
+# Run via:  jv setup    (first time: bash <repo>/bin/jv setup)
 
 set -euo pipefail
 
 # ─── Paths ────────────────────────────────────────────────────
-DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DOTFILES_DIR="${DOTFILES_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 BACKUP_DIR="$HOME/.dotfiles-backup-$(date +%Y%m%d-%H%M%S)"
 MARKER="# ─── dotfiles ─────────────────────────────────────────────────"
+source "$DOTFILES_DIR/lib/common.sh"
+source "$DOTFILES_DIR/lib/links.sh"
 
 # ─── Personalization ──────────────────────────────────────────
 # Built-in defaults (repo owner). Overridden by dotfiles.conf, then
@@ -34,14 +31,6 @@ WALLPAPER_FILE="$DOTFILES_DIR/wallpaper/wallpaper.jpg"
 # Derive repo URLs from GITHUB_USER if not set explicitly.
 NVIM_REPO="${NVIM_REPO:-https://github.com/${GITHUB_USER}/neovim-config.git}"
 VAULT_REPO="${VAULT_REPO:-https://github.com/${GITHUB_USER}/obsidian-vault.git}"
-
-# ─── Pretty output ────────────────────────────────────────────
-bold()  { printf "\033[1m%s\033[0m\n" "$*"; }
-info()  { printf "  \033[36m→\033[0m %s\n" "$*"; }
-ok()    { printf "  \033[32m✓\033[0m %s\n" "$*"; }
-warn()  { printf "  \033[33m!\033[0m %s\n" "$*"; }
-fail()  { printf "  \033[31m✗\033[0m %s\n" "$*" >&2; exit 1; }
-step()  { printf "\n\033[1;35m▸\033[0m \033[1m%s\033[0m\n" "$*"; }
 
 [[ "$(uname)" == "Darwin" ]] || fail "macOS only."
 
@@ -118,33 +107,10 @@ if [[ ! -d "$HOME/.oh-my-zsh" ]]; then
 fi
 ok "oh-my-zsh present"
 
-# ─── 6. Symlink config files ──────────────────────────────────
+# ─── 6. Symlink config files + put `jv` on PATH ───────────────
 step "Linking config files"
-mkdir -p "$HOME/.config"
-link() {
-  local src="$DOTFILES_DIR/config/$1"
-  local dst="$HOME/.config/$1"
-  [[ -e "$src" ]] || { warn "missing $src — skipping"; return; }
-  mkdir -p "$(dirname "$dst")"
-  if [[ -L "$dst" ]] && [[ "$(readlink "$dst")" == "$src" ]]; then
-    ok "$1 already linked"
-    return
-  fi
-  if [[ -e "$dst" || -L "$dst" ]]; then
-    mkdir -p "$BACKUP_DIR/$(dirname "$1")"
-    mv "$dst" "$BACKUP_DIR/$1"
-    info "backed up existing $1 → $BACKUP_DIR/$1"
-  fi
-  ln -s "$src" "$dst"
-  ok "linked $1"
-}
-link "ghostty/config"
-link "cmux/cmux.json"
-link "starship.toml"
-link "macchina/macchina.toml"
-link "macchina/themes/Nord.toml"
-link "spotify-player/app.toml"
-link "spotify-player/theme.toml"
+link_configs
+link_jv
 
 # ─── 7. ~/.zshrc append ───────────────────────────────────────
 step "~/.zshrc"
@@ -243,10 +209,10 @@ fi
 
 # ─── 14. macOS system defaults ────────────────────────────────
 step "macOS defaults"
-if [[ -f "$DOTFILES_DIR/macos.sh" ]]; then
-  bash "$DOTFILES_DIR/macos.sh" && ok "macOS defaults applied"
+if [[ -f "$DOTFILES_DIR/lib/macos.sh" ]]; then
+  bash "$DOTFILES_DIR/lib/macos.sh" && ok "macOS defaults applied"
 else
-  warn "macos.sh not found — skipping"
+  warn "lib/macos.sh not found — skipping"
 fi
 
 # ─── Done ─────────────────────────────────────────────────────
@@ -266,6 +232,8 @@ echo "  7. (Optional) atuin register   — enable cloud history sync"
 echo "  8. (Optional) sp                — first launch opens Spotify OAuth"
 echo "  9. Restore secrets manually: SSH/GPG keys, app logins (gcloud auth login, etc.)"
 echo ""
-echo "  Verify everything landed:  bash $DOTFILES_DIR/doctor.sh"
-echo "  Open a fresh shell — try: sys, ll, lg, y, ccb"
+echo "  Open a fresh shell so 'jv' is on your PATH, then:"
+echo "    jv doctor     — verify everything landed"
+echo "    jv cleanup    — free disk space"
+echo "    jv help       — all commands"
 echo ""

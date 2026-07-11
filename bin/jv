@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# jv — personal macOS setup & maintenance CLI.
+set -euo pipefail
+
+VERSION="1.0.0"
+
+# Resolve this script's real location (it's symlinked into ~/.local/bin).
+SOURCE="${BASH_SOURCE[0]}"
+while [[ -h "$SOURCE" ]]; do
+  dir="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+  SOURCE="$(readlink "$SOURCE")"
+  [[ "$SOURCE" != /* ]] && SOURCE="$dir/$SOURCE"
+done
+BIN_DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+export DOTFILES_DIR="$(cd "$BIN_DIR/.." && pwd)"
+
+usage() {
+  cat <<EOF
+jv $VERSION — personal macOS setup & maintenance
+
+usage: jv <command> [options]
+
+commands:
+  setup       set up this machine from the dotfiles
+  cleanup     free disk space — caches, logs, dev junk   [-y] [--trash]
+  update      pull latest + upgrade brew/mise + re-apply configs
+  backup      refresh Brewfile.full + commit & push dotfiles
+  doctor      health check
+  space       show what's eating disk
+  edit        open the dotfiles repo in \$EDITOR
+  uninstall   remove symlinks, restore latest backup
+  help        show this help
+  version     show version
+EOF
+}
+
+cmd="${1:-help}"; shift 2>/dev/null || true
+
+case "$cmd" in
+  setup)     exec bash "$DOTFILES_DIR/commands/setup.sh"     "$@" ;;
+  cleanup)   exec bash "$DOTFILES_DIR/commands/cleanup.sh"   "$@" ;;
+  update)    exec bash "$DOTFILES_DIR/commands/update.sh"    "$@" ;;
+  backup)    exec bash "$DOTFILES_DIR/commands/backup.sh"    "$@" ;;
+  doctor)    exec bash "$DOTFILES_DIR/commands/doctor.sh"    "$@" ;;
+  space)     exec bash "$DOTFILES_DIR/commands/space.sh"     "$@" ;;
+  edit)      exec bash "$DOTFILES_DIR/commands/edit.sh"      "$@" ;;
+  uninstall) exec bash "$DOTFILES_DIR/commands/uninstall.sh" "$@" ;;
+  ""|help|-h|--help)     usage ;;
+  version|-v|--version)  echo "jv $VERSION" ;;
+  *) printf "jv: unknown command '%s'\n\n" "$cmd" >&2; usage; exit 1 ;;
+esac

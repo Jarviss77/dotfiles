@@ -1,6 +1,9 @@
 # ─── dotfiles ─────────────────────────────────────────────────
-# This block is appended by install.sh. Edit in the dotfiles repo,
-# not here. Re-run install.sh to refresh.
+# This block is appended by `jv setup`. Edit in the dotfiles repo
+# (shell/zshrc.append), not here. Re-run `jv setup` to refresh.
+
+# jv CLI + personal scripts on PATH
+export PATH="$HOME/.local/bin:$PATH"
 
 # zsh plugins
 [ -f "$(brew --prefix 2>/dev/null)/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ] && \
