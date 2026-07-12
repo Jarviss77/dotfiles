@@ -195,8 +195,12 @@ else
   ok "obsidian vault cloned → $VAULT_DIR (open it in Obsidian.app)"
 fi
 
-# ─── 12b. Claude Code config (skills + settings) ──────────────
-step "Claude Code config"
+# ─── 12b. Claude Code (native CLI + skills + settings) ────────
+step "Claude Code"
+if ! command -v claude >/dev/null 2>&1; then
+  info "installing Claude Code (native, Node-independent)…"
+  curl -fsSL https://claude.ai/install.sh | bash
+fi
 restore_claude
 
 # ─── 13. Wallpaper ────────────────────────────────────────────
