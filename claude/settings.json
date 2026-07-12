@@ -1,0 +1,17 @@
+{
+  "model": "opus[1m]",
+  "extraKnownMarketplaces": {
+    "ecc": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/affaan-m/ECC.git"
+      }
+    }
+  },
+  "effortLevel": "high",
+  "tui": "fullscreen",
+  "skipWorkflowUsageWarning": true,
+  "enabledPlugins": {
+    "ecc@ecc": true
+  }
+}

@@ -14,6 +14,7 @@ BACKUP_DIR="$HOME/.dotfiles-backup-$(date +%Y%m%d-%H%M%S)"
 MARKER="# ─── dotfiles ─────────────────────────────────────────────────"
 source "$DOTFILES_DIR/lib/common.sh"
 source "$DOTFILES_DIR/lib/links.sh"
+source "$DOTFILES_DIR/lib/claude.sh"
 
 # ─── Personalization ──────────────────────────────────────────
 # Built-in defaults (repo owner). Overridden by dotfiles.conf, then
@@ -193,6 +194,10 @@ else
   git clone "$VAULT_REPO" "$VAULT_DIR"
   ok "obsidian vault cloned → $VAULT_DIR (open it in Obsidian.app)"
 fi
+
+# ─── 12b. Claude Code config (skills + settings) ──────────────
+step "Claude Code config"
+restore_claude
 
 # ─── 13. Wallpaper ────────────────────────────────────────────
 step "Wallpaper"

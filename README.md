@@ -51,6 +51,7 @@ git clone https://github.com/Jarviss77/dotfiles ~/Developer/dotfiles
 | 10b | Global git settings, aliases + global gitignore |
 | 11 | Clones **[neovim-config](https://github.com/Jarviss77/neovim-config)** → `~/.config/nvim` |
 | 12 | Clones **[obsidian-vault](https://github.com/Jarviss77/obsidian-vault)** → `~/Documents/obsidian-vault` |
+| 12b | Restores Claude Code skills + `settings.json` into `~/.claude` (marketplaces/plugins re-install on next launch) |
 | 13 | Sets the desktop wallpaper from `wallpaper/wallpaper.jpg` |
 | 14 | Applies macOS system defaults (`lib/macos.sh`) + `~/.hushlogin` |
 
@@ -101,7 +102,9 @@ dotfiles/
 ├── lib/
 │   ├── common.sh             # shared: colors, ok/warn/step, confirm()
 │   ├── links.sh              # symlink helpers (link_configs, link_jv)
-│   └── macos.sh              # macOS system defaults (+ ~/.hushlogin)
+│   ├── macos.sh              # macOS system defaults (+ ~/.hushlogin)
+│   └── claude.sh             # restore/backup Claude skills + settings
+├── claude/                   # Claude Code: skills/ + settings.json (restored to ~/.claude)
 ├── config/                   # ghostty · cmux · starship · macchina · spotify-player
 ├── shell/zshrc.append        # PATH + plugin init + aliases
 ├── git/gitignore_global
