@@ -23,6 +23,7 @@ git clone https://github.com/Jarviss77/dotfiles ~/Developer/dotfiles
 | Command | What it does |
 |---|---|
 | `jv setup` | Set up the whole machine from this repo (idempotent — safe to re-run) |
+| `jv server` | SSD media/file server — Nextcloud (public via Tailscale Funnel) + Jellyfin (tailnet). `setup·up·down·status·logs` → [server/README.md](server/README.md) |
 | `jv cleanup` | Free disk space — caches, logs, dev junk. Preview → `[y/N]` → delete. `-y` skips prompt, `--trash` uses Trash |
 | `jv update` | `git pull` + `brew upgrade`/`bundle` + `mise upgrade` + re-link configs + nvim sync + ff-pull nvim/obsidian |
 | `jv backup` | `brew bundle dump` → `Brewfile.full`, show diff, commit & push |
@@ -98,7 +99,8 @@ All personalization lives in **`dotfiles.conf`** (git identity + which repos to 
 ```
 dotfiles/
 ├── bin/jv                    # dispatcher (symlinked onto PATH)
-├── commands/                 # setup · cleanup · update · backup · doctor · space · edit · uninstall
+├── commands/                 # setup · server · cleanup · update · backup · doctor · space · edit · uninstall
+├── server/                   # docker-compose (nextcloud+jellyfin) · setup.sh · .env.example · README
 ├── lib/
 │   ├── common.sh             # shared: colors, ok/warn/step, confirm()
 │   ├── links.sh              # symlink helpers (link_configs, link_jv)

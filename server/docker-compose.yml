@@ -1,0 +1,65 @@
+# server/docker-compose.yml — SSD media/file server (managed via `jv server`).
+#
+#   nextcloud  → files for friends, published via Tailscale Funnel (public URL)
+#   jellyfin   → media streaming for me + close friends, private tailnet only
+#   db         → postgres for nextcloud (internal, no published ports)
+#
+# App state lives in named Docker volumes on the internal disk — NEVER on the
+# exFAT SSD (postgres/sqlite need POSIX features exFAT doesn't have, and it
+# keeps 24/7 write churn off the drive). The SSD only holds the actual files.
+# Secrets/paths come from server/.env (gitignored) — see .env.example.
+
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    restart: unless-stopped
+    ports:
+      - "8096:8096" # reachable on home LAN + via the Mac's tailnet IP/name
+    volumes:
+      - jellyfin_config:/config
+      - jellyfin_cache:/cache
+      - "${SSD_PATH}:/media:ro" # jellyfin only ever reads the SSD
+
+  db:
+    image: postgres:16-alpine
+    container_name: nextcloud-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: nextcloud
+      POSTGRES_USER: nextcloud
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  nextcloud:
+    image: nextcloud:apache
+    container_name: nextcloud
+    restart: unless-stopped
+    depends_on:
+      - db
+    ports:
+      - "127.0.0.1:8081:80" # localhost only — Tailscale Funnel proxies the world in
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_DB: nextcloud
+      POSTGRES_USER: nextcloud
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      NEXTCLOUD_ADMIN_USER: ${NEXTCLOUD_ADMIN_USER}
+      NEXTCLOUD_ADMIN_PASSWORD: ${NEXTCLOUD_ADMIN_PASSWORD}
+      NEXTCLOUD_TRUSTED_DOMAINS: "${TS_DNS_NAME} localhost"
+      # Funnel terminates HTTPS at tailscale and forwards plain HTTP here —
+      # these make Nextcloud generate correct https://…ts.net links.
+      OVERWRITEHOST: ${TS_DNS_NAME}
+      OVERWRITEPROTOCOL: https
+      OVERWRITECLIURL: https://${TS_DNS_NAME}
+      PHP_UPLOAD_LIMIT: 16G # allow big files through the web UI
+    volumes:
+      - nextcloud_data:/var/www/html
+      - "${SSD_PATH}:/mnt/ssd" # exposed to users via External Storage app (rw)
+
+volumes:
+  jellyfin_config:
+  jellyfin_cache:
+  db_data:
+  nextcloud_data:

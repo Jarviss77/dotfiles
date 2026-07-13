@@ -60,6 +60,7 @@ cask "ghostty"           # terminal
 cask "cmux"              # from manaflow-ai/cmux tap
 cask "raycast"           # Spotlight replacement
 cask "docker-desktop"    # container daemon + CLI (needed for `docker run`, keploy)
+cask "tailscale-app"     # tailnet + Funnel (jv server: Nextcloud/Jellyfin access)
 cask "obsidian"          # notes (vault cloned in install.sh)
 cask "google-cloud-sdk"  # gcloud CLI
 cask "mongodb-compass"   # MongoDB GUI

@@ -22,6 +22,7 @@ usage: jv <command> [options]
 
 commands:
   setup       set up this machine from the dotfiles
+  server      SSD media/file server                      <setup|up|down|status|logs>
   cleanup     free disk space — caches, logs, dev junk   [-y] [--trash]
   update      pull latest + upgrade brew/mise + re-apply configs
   backup      refresh Brewfile.full + commit & push dotfiles
@@ -38,6 +39,7 @@ cmd="${1:-help}"; shift 2>/dev/null || true
 
 case "$cmd" in
   setup)     exec bash "$DOTFILES_DIR/commands/setup.sh"     "$@" ;;
+  server)    exec bash "$DOTFILES_DIR/commands/server.sh"    "$@" ;;
   cleanup)   exec bash "$DOTFILES_DIR/commands/cleanup.sh"   "$@" ;;
   update)    exec bash "$DOTFILES_DIR/commands/update.sh"    "$@" ;;
   backup)    exec bash "$DOTFILES_DIR/commands/backup.sh"    "$@" ;;

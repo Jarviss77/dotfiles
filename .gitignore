@@ -3,3 +3,4 @@
 *.bak
 .dotfiles-backup-*
 dotfiles.conf.local
+server/.env
